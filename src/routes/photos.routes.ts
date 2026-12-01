@@ -57,17 +57,18 @@ export const photoRoutes: FastifyPluginAsync = async (app) => {
 
     if (from) {
       values.push(from);
-      filters.push("published_at >= $" + values.length + "::date");
+      filters.push("COALESCE(taken_at::date, published_at::date) >= $" + values.length + "::date");
     }
     if (to) {
       values.push(to);
-      filters.push("published_at < ($" + values.length + "::date + INTERVAL '1 day')");
+      filters.push("COALESCE(taken_at::date, published_at::date) < ($" + values.length + "::date + INTERVAL '1 day')");
     }
 
     values.push(limit, offset);
     const limitIndex = values.length - 1;
     const offsetIndex = values.length;
-    const sql = "SELECT id, storage_key, media_url, original_filename, mime_type, file_size_bytes, caption, taken_at, published_at " +
+    const sql = "SELECT id, storage_key, media_url, original_filename, mime_type, file_size_bytes, caption, taken_at, published_at, " +
+      "COALESCE((SELECT COUNT(*)::int FROM photo_likes WHERE photo_likes.photo_id = photos.id), 0) AS like_count " +
       "FROM photos WHERE " + filters.join(" AND ") +
       " ORDER BY published_at DESC, id DESC LIMIT $" + limitIndex + " OFFSET $" + offsetIndex;
     const result = await database.query(sql, values);
