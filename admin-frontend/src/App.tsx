@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowUpRight, CalendarDays, CheckCircle2, CloudUpload, ImagePlus, LogOut, LockKeyhole, Moon, ShieldCheck, Sun, UploadCloud } from "lucide-react";
 
 type Admin = { id: string; email: string };
