@@ -214,42 +214,7 @@ export default function App() {
     }
   }
 
-  async function postComment() {
-    if (!activePhoto || !selectedComment || commentBusy) return;
-    setCommentBusy(true);
-    setCommentsError("");
-    try {
-      const response = await fetch(`${API}/photos/${activePhoto.id}/comments`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitorId: visitorId(), commentId: selectedComment, language: COMMENT_LANGUAGE })
-      });
-      if (!response.ok) throw new Error(response.status === 429 ? "Please wait a moment before posting another comment." : "Your comment couldn't be posted.");
-      const payload = await response.json() as { data?: PhotoComment };
-      if (payload.data) setComments(current => [payload.data!, ...current]);
-      setSelectedComment("");
-    } catch (err) {
-      setCommentsError(err instanceof Error ? err.message : "Your comment couldn't be posted.");
-    } finally {
-      setCommentBusy(false);
-    }
-  }
 
-  async function deleteComment(comment: PhotoComment) {
-    if (!activePhoto || !comment.ownedByVisitor) return;
-    setCommentsError("");
-    try {
-      const response = await fetch(`${API}/photos/${activePhoto.id}/comments/${comment.id}`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitorId: visitorId() })
-      });
-      if (!response.ok) throw new Error();
-      setComments(current => current.filter(item => item.id !== comment.id));
-    } catch {
-      setCommentsError("This comment couldn't be deleted. Please try again.");
-    }
-  }
 
   return <div className="site-shell">
     <div className="topline"><span>ॐ नमः शिवाय</span><span className="topline-right">A place of devotion, peace &amp; faith</span></div>
