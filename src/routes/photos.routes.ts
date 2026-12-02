@@ -36,6 +36,7 @@ async function sendPhotoFile(
     .header("Content-Length", String(file.size))
     .header("Content-Disposition", `${disposition}; filename="${safeDispositionFilename(filename)}"`)
     .header("Cache-Control", "public, max-age=300")
+    .header("Cross-Origin-Resource-Policy", "cross-origin")
     .header("X-Content-Type-Options", "nosniff")
     .send(file.stream);
 }
