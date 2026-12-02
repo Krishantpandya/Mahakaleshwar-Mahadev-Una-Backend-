@@ -97,3 +97,72 @@
     overflow-y: auto;
   }
 }
+
+
+/* Instagram-style actions and comments directly beneath each gallery photo. */
+.photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.comment-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #eee5da;
+  background: transparent;
+  color: #82766a;
+  padding: 8px 9px;
+  font-size: 10px;
+}
+.comment-toggle:hover,
+.comment-toggle.active {
+  color: #a56c34;
+  border-color: #d9bd9d;
+  background: #fbf5ed;
+}
+.inline-comments {
+  border-top: 1px solid #eee5da;
+  padding: 16px 17px 18px;
+  background: #fffdf9;
+}
+.inline-comments .comments-heading h3 {
+  font-size: 17px;
+}
+.inline-comments .comments-help {
+  margin: 7px 0 12px;
+}
+.inline-comments .comment-options {
+  gap: 7px;
+}
+.inline-comments .comment-option {
+  font-size: 10px;
+}
+.inline-comments .comment-submit-row {
+  margin: 12px 0;
+}
+.inline-comments .comment-item {
+  padding: 10px 2px;
+}
+@media (max-width: 650px) {
+  .photo-actions {
+    gap: 5px;
+  }
+  .photo-actions .like-btn,
+  .photo-actions .comment-toggle {
+    padding: 7px 6px;
+    font-size: 9px;
+  }
+  .photo-actions .comment-toggle {
+    gap: 4px;
+  }
+  .inline-comments {
+    padding: 14px 12px 16px;
+  }
+}
+@media (max-width: 390px) {
+  .photo-actions .comment-toggle span {
+    display: none;
+  }
+}
