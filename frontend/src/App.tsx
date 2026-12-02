@@ -69,11 +69,12 @@ export default function App() {
   const [activePhoto, setActivePhoto] = useState<Photo | null>(null);
   const [liked, setLiked] = useState<string[]>([]);
   const [likeBusy, setLikeBusy] = useState<string[]>([]);
-  const [comments, setComments] = useState<PhotoComment[]>([]);
-  const [commentsLoading, setCommentsLoading] = useState(false);
-  const [commentsError, setCommentsError] = useState("");
-  const [selectedComment, setSelectedComment] = useState("");
-  const [commentBusy, setCommentBusy] = useState(false);
+  const [expandedCommentsPhotoId, setExpandedCommentsPhotoId] = useState<string | null>(null);
+  const [commentsByPhoto, setCommentsByPhoto] = useState<Record<string, PhotoComment[]>>({});
+  const [commentsLoadingFor, setCommentsLoadingFor] = useState<string[]>([]);
+  const [commentsErrors, setCommentsErrors] = useState<Record<string, string>>({});
+  const [selectedComments, setSelectedComments] = useState<Record<string, string>>({});
+  const [commentBusyFor, setCommentBusyFor] = useState<string[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const loadPhotos = useCallback(async (reset = false) => {
@@ -123,26 +124,69 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    if (!activePhoto) {
-      setComments([]);
-      setSelectedComment("");
+  async function loadPhotoComments(photoId: string) {
+    if (commentsByPhoto[photoId] || commentsLoadingFor.includes(photoId)) return;
+    setCommentsLoadingFor(current => [...current, photoId]);
+    setCommentsErrors(current => ({ ...current, [photoId]: "" }));
+    const params = new URLSearchParams({ visitorId: visitorId(), language: COMMENT_LANGUAGE });
+    try {
+      const response = await fetch(`${API}/photos/${photoId}/comments?${params.toString()}`);
+      if (!response.ok) throw new Error("Comments couldn't be loaded.");
+      const payload = await response.json() as CommentsResponse;
+      setCommentsByPhoto(current => ({ ...current, [photoId]: Array.isArray(payload.data) ? payload.data : [] }));
+    } catch (err) {
+      setCommentsErrors(current => ({ ...current, [photoId]: err instanceof Error ? err.message : "Comments couldn't be loaded." }));
+    } finally {
+      setCommentsLoadingFor(current => current.filter(id => id !== photoId));
+    }
+  }
+
+  function togglePhotoComments(photo: Photo) {
+    if (expandedCommentsPhotoId === photo.id) {
+      setExpandedCommentsPhotoId(null);
       return;
     }
-    let cancelled = false;
-    setCommentsLoading(true);
-    setCommentsError("");
-    const params = new URLSearchParams({ visitorId: visitorId(), language: COMMENT_LANGUAGE });
-    fetch(`${API}/photos/${activePhoto.id}/comments?${params.toString()}`)
-      .then(async response => {
-        if (!response.ok) throw new Error("Comments couldn't be loaded.");
-        return await response.json() as CommentsResponse;
-      })
-      .then(payload => { if (!cancelled) setComments(Array.isArray(payload.data) ? payload.data : []); })
-      .catch(err => { if (!cancelled) setCommentsError(err instanceof Error ? err.message : "Comments couldn't be loaded."); })
-      .finally(() => { if (!cancelled) setCommentsLoading(false); });
-    return () => { cancelled = true; };
-  }, [activePhoto?.id]);
+    setExpandedCommentsPhotoId(photo.id);
+    void loadPhotoComments(photo.id);
+  }
+
+  async function postComment(photoId: string) {
+    const commentId = selectedComments[photoId];
+    if (!commentId || commentBusyFor.includes(photoId)) return;
+    setCommentBusyFor(current => [...current, photoId]);
+    setCommentsErrors(current => ({ ...current, [photoId]: "" }));
+    try {
+      const response = await fetch(`${API}/photos/${photoId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorId: visitorId(), commentId, language: COMMENT_LANGUAGE })
+      });
+      if (!response.ok) throw new Error(response.status === 429 ? "Please wait a moment before posting another comment." : "Your comment couldn't be posted.");
+      const payload = await response.json() as { data?: PhotoComment };
+      if (payload.data) setCommentsByPhoto(current => ({ ...current, [photoId]: [payload.data!, ...(current[photoId] || [])] }));
+      setSelectedComments(current => ({ ...current, [photoId]: "" }));
+    } catch (err) {
+      setCommentsErrors(current => ({ ...current, [photoId]: err instanceof Error ? err.message : "Your comment couldn't be posted." }));
+    } finally {
+      setCommentBusyFor(current => current.filter(id => id !== photoId));
+    }
+  }
+
+  async function deleteComment(photoId: string, comment: PhotoComment) {
+    if (!comment.ownedByVisitor) return;
+    setCommentsErrors(current => ({ ...current, [photoId]: "" }));
+    try {
+      const response = await fetch(`${API}/photos/${photoId}/comments/${comment.id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorId: visitorId() })
+      });
+      if (!response.ok) throw new Error();
+      setCommentsByPhoto(current => ({ ...current, [photoId]: (current[photoId] || []).filter(item => item.id !== comment.id) }));
+    } catch {
+      setCommentsErrors(current => ({ ...current, [photoId]: "This comment couldn't be deleted. Please try again." }));
+    }
+  }
 
   function updatePhotoLike(photoId: string, count: number, isLiked: boolean) {
     setPhotos(current => current.map(photo => photo.id === photoId ? { ...photo, like_count: count, liked_by_visitor: isLiked } : photo));
@@ -229,7 +273,17 @@ export default function App() {
         {loading ? <div className="loading-state"><LoaderCircle className="spin" size={27}/><span>Bringing you the latest darshan…</span></div> : photos.length === 0 ? <div className="empty-state"><div className="empty-icon">ॐ</div><h3>{from || to ? "No darshan found for these dates" : "New moments of darshan are on their way"}</h3><p>{from || to ? "Try another date range to explore temple photographs." : "Published temple photographs will appear here as they are shared."}</p></div> : <div className="photo-grid">
           {photos.filter(photo => photo.media_url).map((photo, index) => <article className="photo-card" key={photo.id}>
             <button className="photo-image" onClick={() => setActivePhoto(photo)} aria-label="Open photograph"><img src={photo.media_url} alt={photo.caption || "Mankaleshwar Mahadev temple darshan"} loading={index < 3 ? "eager" : "lazy"}/><span className="image-overlay"><span>View darshan <ArrowRight size={15}/></span></span></button>
-            <div className="photo-info"><div><span className="photo-date">{prettyDate(photo.taken_at || photo.published_at)}</span><p>{photo.caption || "A moment of divine grace"}</p></div><button className={liked.includes(photo.id) ? "like-btn liked" : "like-btn"} onClick={() => void likePhoto(photo)} disabled={likeBusy.includes(photo.id)} aria-label={liked.includes(photo.id) ? "Unlike photograph" : "Like photograph"}><Heart size={16} fill={liked.includes(photo.id) ? "currentColor" : "none"}/><span>{photo.like_count ?? 0}</span></button></div>
+            <div className="photo-info"><div><span className="photo-date">{prettyDate(photo.taken_at || photo.published_at)}</span><p>{photo.caption || "A moment of divine grace"}</p></div><div className="photo-actions"><button className={liked.includes(photo.id) ? "like-btn liked" : "like-btn"} onClick={() => void likePhoto(photo)} disabled={likeBusy.includes(photo.id)} aria-label={liked.includes(photo.id) ? "Unlike photograph" : "Like photograph"}><Heart size={16} fill={liked.includes(photo.id) ? "currentColor" : "none"}/><span>{photo.like_count ?? 0}</span></button><button className={expandedCommentsPhotoId === photo.id ? "comment-toggle active" : "comment-toggle"} onClick={() => togglePhotoComments(photo)} aria-expanded={expandedCommentsPhotoId === photo.id} aria-label="Show comments"><MessageCircle size={16}/><span>Comment</span></button></div></div>
+            {expandedCommentsPhotoId === photo.id && <section className="inline-comments" aria-label="Photo comments">
+              <div className="comments-heading"><h3><MessageCircle size={17}/> Devotee comments</h3><span>{(commentsByPhoto[photo.id] || []).length} {(commentsByPhoto[photo.id] || []).length === 1 ? "comment" : "comments"}</span></div>
+              <p className="comments-help">Choose a message to share your devotion.</p>
+              <div className="comment-options">{PREDEFINED_COMMENTS[COMMENT_LANGUAGE].map(option => <button type="button" key={option.id} className={selectedComments[photo.id] === option.id ? "comment-option selected" : "comment-option"} onClick={() => setSelectedComments(current => ({ ...current, [photo.id]: current[photo.id] === option.id ? "" : option.id }))} aria-pressed={selectedComments[photo.id] === option.id}>{option.text}</button>)}</div>
+              <div className="comment-submit-row"><span>No custom text</span><button type="button" className="comment-submit" onClick={() => void postComment(photo.id)} disabled={!selectedComments[photo.id] || commentBusyFor.includes(photo.id)}>{commentBusyFor.includes(photo.id) ? <LoaderCircle className="spin" size={15}/> : <Send size={15}/>}Post comment</button></div>
+              {commentsErrors[photo.id] && <p className="comments-error" role="status">{commentsErrors[photo.id]}</p>}
+              <div className="comment-list">
+                {commentsLoadingFor.includes(photo.id) ? <p className="comments-empty">Loading comments…</p> : (commentsByPhoto[photo.id] || []).length === 0 ? <p className="comments-empty">No comments yet. Be the first to share a prayer.</p> : (commentsByPhoto[photo.id] || []).map(comment => <article className="comment-item" key={comment.id}><div><p>{comment.body}</p><time>{prettyDate(comment.created_at)}</time></div>{comment.ownedByVisitor && <button type="button" className="comment-delete" onClick={() => void deleteComment(photo.id, comment)} aria-label="Delete your comment" title="Delete your comment"><Trash2 size={15}/></button>}</article>)}
+              </div>
+            </section>}
           </article>)}
         </div>}
         {!loading && hasMore && photos.length > 0 && <div className="load-more-wrap"><button className="secondary-btn" onClick={() => void loadPhotos(false)} disabled={loadingMore}>{loadingMore ? <LoaderCircle className="spin" size={16}/> : null}Load more darshan <ChevronRight size={16}/></button></div>}
@@ -245,16 +299,7 @@ export default function App() {
         <div className="lightbox-details"><div><span>{prettyDate(activePhoto.taken_at || activePhoto.published_at)}</span><p>{activePhoto.caption || "A moment of divine grace"}</p></div>
           <div className="lightbox-actions"><button className={liked.includes(activePhoto.id) ? "lightbox-like liked" : "lightbox-like"} onClick={() => void likePhoto(activePhoto)} disabled={likeBusy.includes(activePhoto.id)}><Heart size={17} fill={liked.includes(activePhoto.id) ? "currentColor" : "none"}/>{activePhoto.like_count ?? 0} {liked.includes(activePhoto.id) ? "Liked" : "Like"}</button><a className="download-btn" href={`${API}/photos/${activePhoto.id}/download`}><ArrowDownToLine size={17}/>Download</a></div>
         </div>
-        <section className="comments-panel" aria-label="Photo comments">
-          <div className="comments-heading"><h3><MessageCircle size={18}/> Devotee comments</h3><span>{comments.length} {comments.length === 1 ? "comment" : "comments"}</span></div>
-          <p className="comments-help">Choose a message to share your devotion. Only predefined comments are available.</p>
-          <div className="comment-options">{PREDEFINED_COMMENTS[COMMENT_LANGUAGE].map(option => <button type="button" key={option.id} className={selectedComment === option.id ? "comment-option selected" : "comment-option"} onClick={() => setSelectedComment(current => current === option.id ? "" : option.id)} aria-pressed={selectedComment === option.id}>{option.text}</button>)}</div>
-          <div className="comment-submit-row"><span>No custom text</span><button type="button" className="comment-submit" onClick={() => void postComment()} disabled={!selectedComment || commentBusy}>{commentBusy ? <LoaderCircle className="spin" size={15}/> : <Send size={15}/>}Post comment</button></div>
-          {commentsError && <p className="comments-error" role="status">{commentsError}</p>}
-          <div className="comment-list">
-            {commentsLoading ? <p className="comments-empty">Loading comments…</p> : comments.length === 0 ? <p className="comments-empty">No comments yet. Be the first to share a prayer.</p> : comments.map(comment => <article className="comment-item" key={comment.id}><div><p>{comment.body}</p><time>{prettyDate(comment.created_at)}</time></div>{comment.ownedByVisitor && <button type="button" className="comment-delete" onClick={() => void deleteComment(comment)} aria-label="Delete your comment" title="Delete your comment"><Trash2 size={15}/></button>}</article>)}
-          </div>
-        </section>
+
       </div>
     </div>}
   </div>;
