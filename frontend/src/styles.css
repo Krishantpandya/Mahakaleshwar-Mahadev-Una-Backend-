@@ -166,3 +166,41 @@
     display: none;
   }
 }
+
+
+/* Keep photo actions minimal: icon-only heart and comment, with no button boxes. */
+.photo-actions { gap: 14px; }
+.photo-actions .like-btn,
+.photo-actions .comment-toggle,
+.photo-actions .comment-toggle:hover,
+.photo-actions .comment-toggle.active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #82766a;
+  box-shadow: none;
+}
+.photo-actions .like-btn:hover,
+.photo-actions .like-btn.liked,
+.photo-actions .comment-toggle:hover,
+.photo-actions .comment-toggle.active { color: #b45c4e; }
+.photo-actions .like-btn:disabled { opacity: .65; }
+@media (max-width: 650px) {
+  .photo-actions { gap: 10px; }
+  .photo-actions .like-btn,
+  .photo-actions .comment-toggle,
+  .photo-actions .comment-toggle:hover,
+  .photo-actions .comment-toggle.active {
+    width: 28px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}
