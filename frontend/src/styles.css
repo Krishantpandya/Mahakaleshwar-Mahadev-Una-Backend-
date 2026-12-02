@@ -32,3 +32,50 @@
   .comment-option{font-size:9px;padding:8px 10px}
   .comment-submit-row{margin:12px 0}
 }
+
+
+/* Let visitors scroll naturally from the photo down to its comments. */
+.lightbox {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 34px 20px 28px;
+}
+.lightbox-content {
+  width: min(100%, 950px);
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto;
+  padding-bottom: 12px;
+}
+.lightbox-content > img {
+  display: block;
+  max-height: 68vh;
+  margin: 0 auto;
+}
+.comments-panel {
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto 8px;
+}
+.lightbox-close {
+  position: fixed;
+  z-index: 2;
+}
+@media (max-width: 650px) {
+  .lightbox {
+    padding: 48px 10px 18px;
+  }
+  .lightbox-content {
+    max-height: none;
+    width: 100%;
+    overflow: visible;
+  }
+  .lightbox-content > img {
+    max-height: 55vh;
+  }
+  .comments-panel {
+    max-height: none;
+    overflow: visible;
+  }
+}
