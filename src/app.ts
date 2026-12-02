@@ -25,7 +25,7 @@ export function buildApp() {
 
   app.register(helmet);
   app.register(cookie);
-  app.register(cors, { origin: env.corsOrigins, credentials: true });
+  app.register(cors, { origin: env.corsOrigins, credentials: true, methods: ["GET", "HEAD", "POST", "DELETE", "OPTIONS"] });
   app.register(rateLimit, { max: 100, timeWindow: "1 minute" });
   app.register(multipart, {
     limits: {
