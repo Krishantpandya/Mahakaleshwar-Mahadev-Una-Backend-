@@ -15,6 +15,10 @@ const envSchema = z.object({
     (value) => typeof value === "string" && value.trim() === "" ? undefined : value,
     z.string().url().optional()
   ),
+  USER_FRONTEND_ORIGIN: z.preprocess(
+    (value) => typeof value === "string" && value.trim() === "" ? undefined : value,
+    z.string().url().optional()
+  ),
   DATABASE_URL: z.preprocess((value) => value === "" ? undefined : value, z.string().url().optional()),
   ADMIN_SESSION_COOKIE: z.string().min(1).default("mankaleshwar_admin_session"),
   ADMIN_SESSION_DAYS: z.coerce.number().int().min(1).max(30).default(7),
@@ -75,13 +79,14 @@ const b2Configured = Boolean(
 
 const configuredCorsOrigins = parsed.data.CORS_ORIGINS.split(",").map((origin) => origin.trim()).filter(Boolean);
 const adminFrontendOrigin = parsed.data.ADMIN_FRONTEND_ORIGIN ? new URL(parsed.data.ADMIN_FRONTEND_ORIGIN).origin : undefined;
+const userFrontendOrigin = parsed.data.USER_FRONTEND_ORIGIN ? new URL(parsed.data.USER_FRONTEND_ORIGIN).origin : undefined;
 
 export const env = {
   nodeEnv: parsed.data.NODE_ENV,
   host: parsed.data.HOST,
   port: parsed.data.PORT,
   databaseUrl: parsed.data.DATABASE_URL,
-  corsOrigins: [...new Set([...configuredCorsOrigins, ...(adminFrontendOrigin ? [adminFrontendOrigin] : [])])],
+  corsOrigins: [...new Set([...configuredCorsOrigins, ...(adminFrontendOrigin ? [adminFrontendOrigin] : []), ...(userFrontendOrigin ? [userFrontendOrigin] : [])])],
   adminSessionCookie: parsed.data.ADMIN_SESSION_COOKIE,
   adminSessionDays: parsed.data.ADMIN_SESSION_DAYS,
   adminEmail: parsed.data.ADMIN_EMAIL?.trim().toLowerCase(),
