@@ -241,7 +241,7 @@ export const photoRoutes: FastifyPluginAsync = async (app) => {
       }
 
       const photoId = uuidSchema.safeParse(request.params.photoId);
-      const body = z.object({ visitorId: uuidSchema, commentId: commentIdSchema }).safeParse(request.body);
+      const body = z.object({ visitorId: uuidSchema, commentId: commentIdSchema, language: languageSchema.optional() }).safeParse(request.body);
       if (!photoId.success || !body.success) {
         return reply.code(400).send({ error: "A valid photoId, visitorId, and predefined commentId are required" });
       }
@@ -255,7 +255,7 @@ export const photoRoutes: FastifyPluginAsync = async (app) => {
         "INSERT INTO photo_comments (photo_id, visitor_id, body) VALUES ($1, $2, $3) RETURNING id, created_at",
         [photoId.data, body.data.visitorId, `predefined:${body.data.commentId}`]
       );
-      const language: CommentLanguage = "en";
+      const language: CommentLanguage = body.data.language ?? "en";
       return reply.code(201).send({
         data: {
           id: inserted.rows[0]?.id,
