@@ -79,3 +79,21 @@
     overflow: visible;
   }
 }
+
+
+/* Give the comments area room for several comments before it scrolls. */
+.comments-panel {
+  height: 55vh;
+  min-height: 340px;
+  max-height: 560px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 650px) {
+  .comments-panel {
+    height: 50vh;
+    min-height: 300px;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+}
