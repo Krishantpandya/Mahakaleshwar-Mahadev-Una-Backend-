@@ -84,6 +84,7 @@ export const photoRoutes: FastifyPluginAsync = async (app) => {
     const offsetIndex = values.length;
     const sql = "SELECT id, storage_key, media_url, original_filename, mime_type, file_size_bytes, caption, taken_at, published_at, " +
       "(SELECT COUNT(*)::int FROM photo_likes WHERE photo_id = photos.id) AS like_count, " +
+      "(SELECT COUNT(*)::int FROM photo_comments WHERE photo_id = photos.id) AS comment_count, " +
       "CASE WHEN $1::uuid IS NULL THEN false ELSE EXISTS (SELECT 1 FROM photo_likes WHERE photo_id = photos.id AND visitor_id = $1::uuid) END AS liked_by_visitor " +
       "FROM photos WHERE " + filters.join(" AND ") +
       " ORDER BY published_at DESC, id DESC LIMIT $" + limitIndex + " OFFSET $" + offsetIndex;
