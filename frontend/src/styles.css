@@ -305,3 +305,101 @@
     font-size: 9px;
   }
 }
+
+
+/* Mankaleshwar approved palette: Temple Maroon, Antique Gold and Sandstone. */
+:root {
+  --temple-maroon: #8C351F;
+  --antique-gold: #B89A62;
+  --sandstone: #EAE2D3;
+  --warm-ivory: #F8F3E8;
+  --temple-charcoal: #29231F;
+  --ink: #29231F;
+  --muted: #756B60;
+  --cream: #F8F3E8;
+  --line: #DED3C2;
+  color: var(--temple-charcoal);
+  background: var(--warm-ivory);
+}
+body, .site-shell { background: var(--warm-ivory); color: var(--temple-charcoal); }
+.topline, .footer { background: var(--temple-maroon); color: #F8F3E8; }
+.topline-right, .footer { color: #E8DCC8; }
+.header { background: var(--temple-maroon); border-bottom-color: rgba(248,243,232,.18); }
+.brand { color: var(--warm-ivory); }
+.brand-mark { border-color: var(--antique-gold); color: var(--antique-gold); }
+.brand small, .footer-brand { color: #E2C995; }
+.nav { color: #F8F3E8; }
+.nav > a:not(.nav-cta):hover { color: #E2C995; }
+.nav-cta { background: var(--antique-gold); color: var(--temple-charcoal); }
+.nav-cta:hover { background: #C8AD7D; }
+.menu-toggle { color: var(--warm-ivory); }
+.hero { background: var(--temple-maroon); color: var(--warm-ivory); }
+.hero:before {
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(184,154,98,.22), transparent 38%),
+    linear-gradient(90deg, rgba(104,37,23,.98), rgba(140,53,31,.94) 48%, rgba(140,53,31,.72));
+}
+.eyebrow, .hero h1 em, .section-heading h2 em { color: var(--antique-gold); }
+.eyebrow-line, .scroll-line { background: var(--antique-gold); }
+.primary-btn { background: var(--antique-gold); color: var(--temple-charcoal); }
+.primary-btn:hover { background: #C8AD7D; }
+.hero-mantra, .hero-caption { color: #E8D7B8; }
+.hero-mantra i { background: rgba(184,154,98,.65); }
+.mandala { border-color: rgba(184,154,98,.35); }
+.mandala:before, .mandala:after { border-color: rgba(184,154,98,.38); }
+.hero-symbol { color: rgba(234,216,178,.72); }
+.caption-dot { background: var(--antique-gold); }
+.hero-bottom { color: #E8D7B8; border-top-color: rgba(248,243,232,.2); }
+.intro-strip, .closing { background: var(--sandstone); }
+.intro-icon { border-color: var(--antique-gold); color: var(--temple-maroon); }
+.intro-strip p { color: #65594D; }
+.intro-strip p strong, .closing h2 { color: var(--temple-charcoal); }
+.intro-om, .closing-om, .closing-mantra { color: var(--temple-maroon); }
+.darshan-section { background: var(--warm-ivory); }
+.eyebrow.dark, .photo-date, .clear-filter, .closing > a { color: var(--temple-maroon); }
+.section-heading h2 { color: var(--temple-charcoal); }
+.section-subtitle, .photo-count { color: #756B60; }
+.filter-bar { background: #FFFCF6; border-color: #DED3C2; }
+.filter-label { color: var(--temple-charcoal); }
+.filter-label svg { color: var(--temple-maroon); }
+.filter-bar label { color: #756B60; }
+.filter-bar input { background: var(--warm-ivory); border-color: #DED3C2; color: var(--temple-charcoal); }
+.filter-bar input:focus { border-color: var(--antique-gold); }
+.photo-card { background: #FFFCF6; border-color: #E4DACB; }
+.photo-card:hover { box-shadow: 0 16px 38px rgba(76,39,25,.10); }
+.photo-image { background: var(--sandstone); }
+.photo-info p { color: var(--temple-charcoal); }
+.like-btn, .comment-toggle, .photo-actions .like-btn, .photo-actions .comment-toggle { color: #756B60; }
+.like-btn:hover, .like-btn.liked, .lightbox-like.liked,
+.photo-actions .like-btn:hover, .photo-actions .like-btn.liked,
+.photo-actions .comment-toggle:hover, .photo-actions .comment-toggle.active { color: var(--temple-maroon); }
+.secondary-btn { border-color: var(--antique-gold); color: var(--temple-maroon); }
+.secondary-btn:hover { background: var(--sandstone); }
+.empty-icon { color: var(--antique-gold); }
+.empty-state h3 { color: var(--temple-charcoal); }
+.announcements-section { background: var(--temple-maroon); color: var(--warm-ivory); }
+.announcements-section .section-heading h2 { color: var(--warm-ivory); }
+.announcements-section .section-subtitle { color: #E8DCC8; }
+.announcement-card { background: #742B1B; border-color: rgba(234,226,211,.22); }
+.announcement-date { color: #E2C995; }
+.announcement-card p { color: #E8DCC8; }
+.closing > p:not(.closing-mantra) { color: #756B60; }
+.footer { border-top: 1px solid rgba(248,243,232,.12); }
+.lightbox { background: rgba(41,35,31,.96); }
+.lightbox-details { color: var(--warm-ivory); }
+.lightbox-details span { color: var(--antique-gold); }
+.lightbox-like { border-color: rgba(184,154,98,.55); color: var(--warm-ivory); }
+.download-btn { background: var(--antique-gold); border-color: var(--antique-gold); color: var(--temple-charcoal); }
+.comments-panel { background: var(--warm-ivory); color: var(--temple-charcoal); border-color: #DED3C2; }
+.comments-heading h3, .comment-item p { color: var(--temple-charcoal); }
+.comments-heading h3 svg { color: var(--temple-maroon); }
+.comment-option { background: #FFFCF6; border-color: #DED3C2; color: #65594D; }
+.comment-option:hover, .comment-option.selected { border-color: var(--antique-gold); background: var(--sandstone); color: var(--temple-maroon); }
+.comment-submit { background: var(--temple-maroon); color: var(--warm-ivory); }
+.comment-delete { border-color: #E5CFC4; color: var(--temple-maroon); }
+.inline-comments { background: #FFFCF6; border-color: #E4DACB; }
+@media (max-width: 650px) {
+  .nav { background: var(--temple-maroon); border-bottom-color: rgba(248,243,232,.2); }
+  .nav > a { color: var(--warm-ivory); }
+  .nav-cta { color: var(--temple-charcoal) !important; }
+}
