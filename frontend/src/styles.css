@@ -403,3 +403,99 @@ body, .site-shell { background: var(--warm-ivory); color: var(--temple-charcoal)
   .nav > a { color: var(--warm-ivory); }
   .nav-cta { color: var(--temple-charcoal) !important; }
 }
+
+
+/* Approved simple temple homepage layout — aligned with the signed-off mockup. */
+.topline, .intro-strip, .closing, .hero-art, .hero-bottom { display: none !important; }
+.header {
+  min-height: 78px;
+  height: auto;
+  padding: 12px max(5.8vw, 22px);
+  background: var(--temple-maroon);
+  border-bottom: 1px solid rgba(248,243,232,.18);
+}
+.brand strong { font-size: 21px; }
+.nav { gap: clamp(18px, 3vw, 38px); }
+.nav > a:not(.nav-cta) { color: var(--warm-ivory); }
+.hero {
+  min-height: 330px;
+  padding: 66px 24px 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--sandstone);
+  color: var(--temple-charcoal);
+}
+.hero:before { display: none; }
+.hero-content { width: min(100%, 720px); max-width: 720px; margin: 0 auto; }
+.hero-content .eyebrow { justify-content: center; color: var(--temple-maroon); }
+.hero h1 {
+  margin: 20px 0 14px;
+  color: var(--temple-maroon);
+  font-size: clamp(42px, 6vw, 64px);
+  line-height: 1.08;
+}
+.hero h1 em { color: var(--temple-maroon); font-style: normal; }
+.hero-copy {
+  max-width: 570px;
+  margin: 0 auto 24px;
+  color: #65594D;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--antique-gold);
+  color: var(--temple-charcoal);
+}
+.hero-mantra { justify-content: center; color: var(--temple-maroon); margin-top: 25px; }
+.hero-mantra i { background: var(--antique-gold); }
+.darshan-section { width: min(1120px, calc(100% - 48px)); padding: 66px 0 76px; }
+.section-heading { margin-bottom: 28px; }
+.photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.photo-card { border-radius: 5px; overflow: hidden; }
+.photo-image { height: 210px; }
+.filter-bar { margin-bottom: 24px; }
+.announcements-section {
+  background: var(--sandstone);
+  color: var(--temple-charcoal);
+  padding: 64px 0 72px;
+}
+.announcements-section .section-heading h2 { color: var(--temple-maroon); }
+.announcements-section .section-subtitle { color: #65594D; }
+.announcement-card {
+  background: #F8F3E8;
+  border: 1px solid #DED3C2;
+  color: var(--temple-charcoal);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.announcement-card h3 { color: var(--temple-charcoal); }
+.announcement-card p { color: #756B60; }
+.announcement-date { color: var(--temple-maroon); }
+.footer {
+  min-height: 76px;
+  background: var(--temple-maroon);
+  color: #E8DCC8;
+}
+@media (max-width: 900px) {
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .header { min-height: 72px; padding: 10px 20px; }
+  .nav { background: var(--temple-maroon); }
+  .hero { min-height: 300px; padding: 55px 22px; }
+  .hero h1 { font-size: 43px; }
+  .hero-copy { font-size: 12px; }
+  .darshan-section { width: calc(100% - 40px); padding: 54px 0 62px; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .photo-image { height: 175px; }
+  .announcements-section { padding: 52px 0 58px; }
+}
+@media (max-width: 390px) {
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-image { height: 145px; }
+}
