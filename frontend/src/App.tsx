@@ -217,7 +217,7 @@ export default function App() {
 
 
   return <div className="site-shell">
-    <div className="topline"><span>ॐ नमः शिवाय</span><span className="topline-right">A place of devotion, peace &amp; faith</span></div>
+    <div className="topline"><span>॥ ॐ नमः शिवाय ॥</span><span className="topline-right">श्रद्धा · शांति · सेवा</span></div>
     <header className="header">
       <a className="brand" href="#home"><span className="brand-mark">ॐ</span><span><strong>Mankaleshwar</strong><small>MAHADEV TEMPLE</small></span></a>
       <button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle navigation"><Menu size={22}/></button>
@@ -227,8 +227,8 @@ export default function App() {
     </header>
     <main id="home">
       <section className="hero">
-        <div className="hero-content"><div className="eyebrow"><span className="eyebrow-line"/>DIVINE PRESENCE · ETERNAL BLESSINGS</div><h1>Find your peace<br/>in <em>Mahadev.</em></h1><p className="hero-copy">A sacred space to feel connected, wherever life takes you. Experience the blessings and moments of Mankaleshwar Mahadev.</p><a className="primary-btn" href="#darshan">Experience Darshan <ArrowRight size={17}/></a><div className="hero-mantra"><span>ॐ</span><span>Har Har Mahadev</span><i/></div></div>
-        <div className="hero-art" aria-hidden="true"><div className="mandala mandala-one"/><div className="mandala mandala-two"/><div className="hero-symbol">ॐ</div><div className="hero-caption"><span className="caption-dot"/> DIVINITY IN EVERY MOMENT</div></div><div className="hero-bottom">SCROLL TO EXPLORE <span className="scroll-line"/></div>
+        <div className="hero-content"><div className="eyebrow"><span className="eyebrow-line"/>MANKALESHWAR MAHADEV TEMPLE</div><p className="hero-kicker">॥ हर हर महादेव ॥</p><h1>A moment of<br/><em>stillness.</em></h1><p className="hero-copy">Pause for a moment of devotion. Explore darshan photographs and stay connected with the sacred moments and announcements of Mankaleshwar Mahadev.</p><a className="primary-btn" href="#darshan">View Darshan <ArrowRight size={17}/></a><div className="hero-mantra"><span>ॐ</span><span>Om Namah Shivaya</span><i/></div></div>
+        <div className="hero-art" aria-hidden="true"><div className="bilvapatra-mark"><span/><span/><span/></div><div className="rudraksha-string"><i/><i/><i/><i/><i/><i/><i/></div><div className="hero-caption">A SYMBOL OF DEVOTION</div></div>
       </section>
       <section className="intro-strip"><div className="intro-icon"><Moon size={22}/></div><p><strong>May the blessings of Mahadev be with you.</strong> <span>Take a moment, pause, and connect with the divine.</span></p><span className="intro-om">ॐ</span></section>
       <section className="darshan-section section-wrap" id="darshan">
