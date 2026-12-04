@@ -499,3 +499,54 @@ body, .site-shell { background: var(--warm-ivory); color: var(--temple-charcoal)
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-image { height: 145px; }
 }
+
+
+/* Prevent photo dates and engagement controls from sharing a cramped row. */
+.photo-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 15px 17px 16px;
+}
+.photo-info > div:first-child {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+.photo-date {
+  display: block;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.photo-info p {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 5px;
+}
+.photo-actions {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 1.2vw, 17px);
+}
+.photo-actions > button,
+.photo-actions > a {
+  flex: 0 0 auto;
+}
+@media (max-width: 650px) {
+  .photo-info { padding: 12px 10px 13px; gap: 9px; }
+  .photo-actions { gap: clamp(7px, 1.4vw, 11px); }
+}
+@media (max-width: 360px) {
+  .photo-actions { gap: 6px; }
+  .photo-actions .photo-download span { display: none; }
+}
