@@ -550,3 +550,273 @@ body, .site-shell { background: var(--warm-ivory); color: var(--temple-charcoal)
   .photo-actions { gap: 6px; }
   .photo-actions .photo-download span { display: none; }
 }
+
+
+/* Temple identity refinement — editorial, restrained and rooted in traditional forms. */
+:root {
+  --temple-maroon: #8C351F;
+  --antique-gold: #B89A62;
+  --sandstone: #EAE2D3;
+  --warm-ivory: #F8F3E8;
+  --temple-charcoal: #29231F;
+}
+body { font-family: "DM Sans", sans-serif; background: var(--warm-ivory); color: var(--temple-charcoal); }
+.topline {
+  display: flex !important;
+  height: 30px;
+  padding-inline: max(5.8vw, 22px);
+  background: var(--temple-charcoal);
+  color: var(--sandstone);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.topline-right { color: var(--antique-gold); font-family: "DM Sans", sans-serif; }
+.header {
+  min-height: 82px;
+  height: auto;
+  background: var(--warm-ivory);
+  border-bottom: 1px solid var(--line);
+  padding: 12px max(5.8vw, 22px);
+}
+.brand { color: var(--temple-maroon); }
+.brand-mark {
+  border-radius: 2px;
+  border: 1px solid var(--antique-gold);
+  color: var(--temple-maroon);
+  background: var(--sandstone);
+}
+.brand small { color: #756B60; letter-spacing: .18em; }
+.nav { color: var(--temple-charcoal); }
+.nav > a:not(.nav-cta) { color: var(--temple-charcoal) !important; }
+.nav > a:not(.nav-cta):hover { color: var(--temple-maroon) !important; }
+.nav-cta {
+  background: var(--temple-maroon);
+  color: var(--warm-ivory);
+  border-radius: 0;
+  padding: 13px 17px;
+}
+.nav-cta:hover { background: #742B1B; }
+.menu-toggle { color: var(--temple-maroon); }
+.hero {
+  min-height: 460px;
+  padding: 70px max(10vw, 30px) 72px;
+  background: var(--temple-maroon);
+  color: var(--warm-ivory);
+  display: flex;
+  align-items: center;
+}
+.hero:before {
+  display: block;
+  background: linear-gradient(105deg, rgba(84,30,20,.3), transparent 72%);
+}
+.hero:after { opacity: .055; }
+.hero-content { max-width: 600px; }
+.hero-content .eyebrow { color: var(--sandstone); letter-spacing: .18em; }
+.hero-content .eyebrow-line { background: var(--antique-gold); }
+.hero-kicker {
+  color: var(--antique-gold);
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: .1em;
+  margin: 29px 0 -13px;
+}
+.hero h1 {
+  font-size: clamp(48px, 6vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin: 27px 0 18px;
+}
+.hero h1 em { color: var(--antique-gold); font-style: normal; }
+.hero-copy {
+  max-width: 470px;
+  color: #F0E5D6;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.primary-btn {
+  border-radius: 0;
+  background: var(--antique-gold);
+  color: var(--temple-charcoal);
+  padding: 15px 19px;
+}
+.primary-btn:hover { background: #C8AD7D; transform: none; }
+.hero-mantra { color: var(--sandstone); margin-top: 34px; }
+.hero-mantra i { background: var(--antique-gold); }
+.hero-art {
+  display: grid !important;
+  right: 10%;
+  width: min(31vw, 360px);
+  opacity: 1;
+  place-items: center;
+}
+.bilvapatra-mark {
+  width: 240px;
+  height: 210px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bilvapatra-mark span {
+  position: absolute;
+  width: 76px;
+  height: 132px;
+  border: 1px solid rgba(184,154,98,.82);
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, rgba(234,226,211,.12), rgba(184,154,98,.035));
+  transform-origin: bottom center;
+}
+.bilvapatra-mark span:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  bottom: 10px;
+  width: 1px;
+  background: rgba(184,154,98,.65);
+  transform: rotate(-28deg);
+}
+.bilvapatra-mark span:nth-child(1) { transform: translateY(-23px) rotate(0deg); }
+.bilvapatra-mark span:nth-child(2) { transform: translate(-35px, 10px) rotate(-42deg) scale(.88); }
+.bilvapatra-mark span:nth-child(3) { transform: translate(35px, 10px) rotate(42deg) scale(.88) scaleX(-1); }
+.rudraksha-string {
+  display: flex;
+  gap: 7px;
+  position: absolute;
+  bottom: 13%;
+  align-items: center;
+}
+.rudraksha-string i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--antique-gold);
+  border-radius: 50%;
+  background: rgba(184,154,98,.24);
+}
+.rudraksha-string i:nth-child(4) { width: 13px; height: 13px; }
+.hero-caption {
+  position: absolute;
+  bottom: -3%;
+  color: var(--sandstone);
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+.intro-strip { display: none !important; }
+.darshan-section {
+  width: min(1120px, calc(100% - 48px));
+  padding: 78px 0 86px;
+}
+.section-heading h2 {
+  color: var(--temple-maroon);
+  font-family: "Playfair Display", Georgia, serif;
+}
+.section-heading h2 em { color: var(--temple-charcoal); font-style: italic; }
+.eyebrow.dark { color: var(--temple-maroon); }
+.eyebrow.dark .eyebrow-line { background: var(--antique-gold); }
+.filter-bar {
+  background: #F4EDE1;
+  border: 1px solid #D8CBB8;
+  border-radius: 0;
+}
+.filter-bar input { border-radius: 0; }
+.photo-card {
+  border: 1px solid #E1D7C8;
+  border-radius: 0;
+  background: #FFFCF6;
+  box-shadow: none;
+}
+.photo-card:hover { transform: none; box-shadow: 0 8px 22px rgba(41,35,31,.08); }
+.photo-image { background: var(--sandstone); }
+.photo-info { background: #FFFCF6; }
+.photo-date { color: var(--temple-maroon); letter-spacing: .08em; }
+.photo-actions .like-btn.liked,
+.photo-actions .like-btn:hover,
+.photo-actions .comment-toggle.active,
+.photo-actions .comment-toggle:hover { color: var(--temple-maroon); }
+.inline-comments { border-radius: 0; background: #F4EDE1; }
+.comment-option { border-radius: 2px; }
+.announcements-section {
+  background: var(--sandstone);
+  color: var(--temple-charcoal);
+  padding: 72px 0 80px;
+  border-top: 1px solid #D8CBB8;
+  border-bottom: 1px solid #D8CBB8;
+}
+.announcements-section .section-heading h2 { color: var(--temple-maroon); }
+.announcements-section .section-heading h2 em { color: var(--temple-charcoal); }
+.announcements-section .section-subtitle { color: #65594D; }
+.announcement-card {
+  background: var(--warm-ivory);
+  border: 1px solid #D8CBB8;
+  border-radius: 0;
+  color: var(--temple-charcoal);
+}
+.announcement-card h3 { color: var(--temple-maroon); }
+.announcement-card p { color: #65594D; }
+.announcement-date { color: var(--temple-maroon); }
+.closing {
+  display: block !important;
+  background: var(--warm-ivory);
+  padding: 54px 20px 58px;
+  border-top: 1px solid #E4DACB;
+}
+.closing-om, .closing-mantra { color: var(--temple-maroon); }
+.closing h2 { color: var(--temple-charcoal); }
+.closing > a { color: var(--temple-maroon); }
+.footer {
+  background: var(--temple-charcoal);
+  color: var(--sandstone);
+  border-top: 2px solid var(--antique-gold);
+}
+.footer-brand { color: var(--antique-gold); }
+.lightbox { background: rgba(41,35,31,.97); }
+@media (max-width: 900px) {
+  .hero { padding-inline: 7%; }
+  .hero-art { right: 4%; width: 32vw; }
+  .bilvapatra-mark { transform: scale(.82); }
+}
+@media (max-width: 650px) {
+  .topline { padding-inline: 20px; }
+  .header { min-height: 72px; padding: 10px 20px; }
+  .nav {
+    top: 72px;
+    background: var(--warm-ivory);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav > a { color: var(--temple-charcoal) !important; }
+  .nav-cta { color: var(--warm-ivory) !important; }
+  .hero {
+    min-height: 0;
+    padding: 55px 24px 52px;
+    display: block;
+  }
+  .hero-kicker { margin-top: 25px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 56px); }
+  .hero-copy { font-size: 12px; }
+  .hero-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    height: 150px;
+    margin: 18px auto 0;
+  }
+  .bilvapatra-mark { transform: scale(.58); }
+  .rudraksha-string { bottom: 4px; }
+  .hero-caption { bottom: -9px; }
+  .darshan-section { width: calc(100% - 40px); padding: 56px 0 62px; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
+  .photo-image { height: 180px; }
+  .announcements-section { padding: 54px 0 60px; }
+  .closing { padding: 46px 20px; }
+  .footer { padding: 22px 18px; text-align: center; gap: 10px; }
+}
+@media (max-width: 390px) {
+  .photo-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .photo-image { height: 145px; }
+  .photo-info { padding-inline: 9px; }
+  .photo-actions { gap: 8px; }
+  .photo-actions .photo-download span { display: none; }
+}
